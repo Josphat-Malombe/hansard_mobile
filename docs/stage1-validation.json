@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "timezone": "Africa/Nairobi",
+  "flutter": "3.47.4",
+  "dart": "3.13.3",
+  "format": "passed",
+  "analyze": "passed; no issues",
+  "tests": {
+    "failed": 0,
+    "passed": 56,
+    "skipped": 0
+  },
+  "build": {
+    "command": "flutter build apk --debug -v",
+    "flutter_seconds": 55.221,
+    "sha256": "51CF5476A9CC82B5C500A088DD5DF4DF8C6D67E5C749E710BCB245C2B6EF3B7D",
+    "bytes": 174634326,
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "gradle_seconds": 40,
+    "exit_code": 0
+  },
+  "device_launch": "Skipped at user request",
+  "live_backend_authentication": "Not performed; no running local service and authorized credentials available",
+  "backend_modified": false
+}

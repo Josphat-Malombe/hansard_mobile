@@ -1,0 +1,8 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/studio_forest</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/studio_mark</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/studio_forest</item>
+        <item name="android:windowBackground">@color/studio_forest</item>
+    </style>
+</resources>

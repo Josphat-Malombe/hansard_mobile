@@ -1,0 +1,71 @@
+{
+  "stage": 2,
+  "date": "2026-11-30",
+  "timezone": "Africa/Nairobi",
+  "mode": "accelerated; synthetic data and mocked transports",
+  "flutter": "3.47.4",
+  "dart": "3.13.3",
+  "dependency_installation": "completed; pubspec.lock updated",
+  "format": {
+    "command": "dart format .",
+    "status": "passed",
+    "files": 40,
+    "exit_code": 0
+  },
+  "analyze": {
+    "command": "flutter analyze",
+    "status": "passed; no issues found",
+    "issues": 0,
+    "seconds": 24.4,
+    "exit_code": 0
+  },
+  "tests": {
+    "command": "flutter test test/stage2_operations_test.dart test/stage2_widgets_test.dart test/auth_session_test.dart test/contracts_and_navigation_test.dart --reporter expanded",
+    "status": "passed",
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 82,
+    "exit_code": 0,
+    "scope": [
+      "actual proceeding filter names and DRF pagination",
+      "durable creation UUIDs, uncertain outcomes and concurrent duplicate prevention",
+      "foreground polling, terminal state and access/session cleanup",
+      "assignment intervals and nullable half-open transcript timing",
+      "permission-aware nested routes",
+      "authenticated byte ranges and shared token refresh",
+      "anonymous signed audio delivery and HTTPS enforcement",
+      "streamed file and part SHA-256",
+      "multipart finalization, interruption, cancellation and lost creation response",
+      "phone and desktop operational dashboard",
+      "dark-theme My Work intervals and loaded-status filtering",
+      "owner transcription creation contract and explicit external consent",
+      "affected Stage 1 authentication, profile, security and navigation"
+    ]
+  },
+  "native_configuration_syntax": {
+    "status": "passed",
+    "scope": "XML/plist parsing and Dart UTF-8 decoding only"
+  },
+  "not_performed": [
+    "flutter run or application launch",
+    "APK or other native build",
+    "emulator or physical device launch",
+    "native microphone, FLAC playback or platform plugin integration",
+    "live backend authentication or operational integration",
+    "actual parliamentary recording upload",
+    "live transcription/provider request",
+    "comprehensive Stage 4 regression and golden update"
+  ],
+  "backend_modified": false,
+  "backend_issues": [
+    "Transcription retry view references undefined nTranscriptionJob; retry unavailable",
+    "Playback has no interval-clipped delivery endpoint; scoped users require physically contained prepared chunks",
+    "No standalone audio job cancellation/detail endpoint",
+    "No account directory endpoint for assignment/access selection",
+    "No global recording/job list or proceeding-specific activity filter",
+    "Internal external-transcription grant/configuration not fully advertised in bootstrap"
+  ],
+  "report": "docs/stage2-mobile-implementation-report.md",
+  "deferred_acceptance_stage": 4
+}

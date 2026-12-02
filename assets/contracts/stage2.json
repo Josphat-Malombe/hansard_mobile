@@ -1,0 +1,533 @@
+{
+  "ProceedingInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "client_creation_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "proceeding_type": {
+        "$ref": "#/components/schemas/ProceedingTypeEnum"
+      },
+      "parliamentary_term": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "committee": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "committee_name": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "sitting_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "sitting_number": {
+        "type": "string",
+        "maxLength": 50
+      },
+      "sitting_period": {
+        "$ref": "#/components/schemas/SittingPeriodEnum"
+      },
+      "venue": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "scheduled_start": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "actual_start": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "actual_end": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "language_mode": {
+        "$ref": "#/components/schemas/LanguageModeEnum"
+      },
+      "classification": {
+        "$ref": "#/components/schemas/ClassificationEnum"
+      },
+      "notes": {
+        "type": "string"
+      },
+      "houses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/HouseInputRequest"
+        }
+      }
+    },
+    "required": [
+      "client_creation_id",
+      "houses",
+      "proceeding_type",
+      "sitting_date"
+    ]
+  },
+  "ProceedingTypeEnum": {
+    "enum": [
+      "house_sitting",
+      "committee_meeting",
+      "joint_sitting",
+      "state_opening",
+      "other"
+    ],
+    "type": "string",
+    "description": "* `house_sitting` - House sitting\n* `committee_meeting` - Committee meeting\n* `joint_sitting` - Joint sitting\n* `state_opening` - State opening\n* `other` - Other"
+  },
+  "SittingPeriodEnum": {
+    "enum": [
+      "morning",
+      "afternoon",
+      "special",
+      "unspecified"
+    ],
+    "type": "string",
+    "description": "* `morning` - Morning\n* `afternoon` - Afternoon\n* `special` - Special\n* `unspecified` - Unspecified"
+  },
+  "LanguageModeEnum": {
+    "enum": [
+      "en",
+      "sw",
+      "mixed",
+      "auto"
+    ],
+    "type": "string",
+    "description": "* `en` - English\n* `sw` - Kiswahili\n* `mixed` - Mixed\n* `auto` - Auto"
+  },
+  "ClassificationEnum": {
+    "enum": [
+      "public_source",
+      "internal",
+      "restricted"
+    ],
+    "type": "string",
+    "description": "* `public_source` - Public source\n* `internal` - Internal\n* `restricted` - Restricted"
+  },
+  "HouseInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "house": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "parliamentary_session": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      }
+    },
+    "required": [
+      "house"
+    ]
+  },
+  "PatchedProceedingUpdateRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "proceeding_type": {
+        "$ref": "#/components/schemas/ProceedingTypeEnum"
+      },
+      "parliamentary_term": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "committee": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "committee_name": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "sitting_date": {
+        "type": "string",
+        "format": "date"
+      },
+      "sitting_number": {
+        "type": "string",
+        "maxLength": 50
+      },
+      "sitting_period": {
+        "$ref": "#/components/schemas/SittingPeriodEnum"
+      },
+      "venue": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "scheduled_start": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "language_mode": {
+        "$ref": "#/components/schemas/LanguageModeEnum"
+      },
+      "classification": {
+        "$ref": "#/components/schemas/ClassificationEnum"
+      },
+      "notes": {
+        "type": "string"
+      },
+      "houses": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/HouseInputRequest"
+        }
+      }
+    }
+  },
+  "ParticipantInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "member_mandate": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "display_name": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "designation": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "organisation": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "role": {
+        "$ref": "#/components/schemas/ParticipantRoleEnum"
+      },
+      "notes": {
+        "type": "string"
+      }
+    }
+  },
+  "ParticipantRoleEnum": {
+    "enum": [
+      "speaker",
+      "chairperson",
+      "member",
+      "clerk",
+      "witness",
+      "government_official",
+      "guest",
+      "other"
+    ],
+    "type": "string",
+    "description": "* `speaker` - Speaker\n* `chairperson` - Chairperson\n* `member` - Member\n* `clerk` - Clerk\n* `witness` - Witness\n* `government_official` - Government official\n* `guest` - Guest\n* `other` - Other"
+  },
+  "PatchedParticipantInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "member_mandate": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true
+      },
+      "display_name": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "designation": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "organisation": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "role": {
+        "$ref": "#/components/schemas/ParticipantRoleEnum"
+      },
+      "notes": {
+        "type": "string"
+      }
+    }
+  },
+  "AgendaInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "category": {
+        "$ref": "#/components/schemas/AgendaCategoryEnum"
+      },
+      "order_index": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "reference_number": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "title"
+    ]
+  },
+  "AgendaCategoryEnum": {
+    "enum": [
+      "prayers",
+      "communication",
+      "petitions",
+      "papers",
+      "notices_of_motion",
+      "questions",
+      "statements",
+      "motions",
+      "bills",
+      "committee_business",
+      "adjournment",
+      "other"
+    ],
+    "type": "string",
+    "description": "* `prayers` - Prayers\n* `communication` - Communication\n* `petitions` - Petitions\n* `papers` - Papers\n* `notices_of_motion` - Notices of motion\n* `questions` - Questions\n* `statements` - Statements\n* `motions` - Motions\n* `bills` - Bills\n* `committee_business` - Committee business\n* `adjournment` - Adjournment\n* `other` - Other"
+  },
+  "PatchedAgendaInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 255
+      },
+      "category": {
+        "$ref": "#/components/schemas/AgendaCategoryEnum"
+      },
+      "order_index": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "reference_number": {
+        "type": "string",
+        "maxLength": 100
+      },
+      "description": {
+        "type": "string"
+      }
+    }
+  },
+  "AssignmentInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "reporter": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "scope": {
+        "$ref": "#/components/schemas/ScopeEnum"
+      },
+      "start_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      },
+      "end_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      },
+      "instructions": {
+        "type": "string"
+      },
+      "due_at": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "replace_default_assignment": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "reporter"
+    ]
+  },
+  "ScopeEnum": {
+    "enum": [
+      "whole_proceeding",
+      "segment"
+    ],
+    "type": "string",
+    "description": "* `whole_proceeding` - Whole proceeding\n* `segment` - Segment"
+  },
+  "PatchedAssignmentUpdateRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "scope": {
+        "$ref": "#/components/schemas/ScopeEnum"
+      },
+      "start_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      },
+      "end_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      },
+      "instructions": {
+        "type": "string"
+      },
+      "due_at": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      }
+    }
+  },
+  "RecordingInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "client_creation_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "title": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "source": {
+        "$ref": "#/components/schemas/RecordingSourceEnum"
+      },
+      "original_filename": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "recorded_at": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "timeline_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      }
+    },
+    "required": [
+      "client_creation_id"
+    ]
+  },
+  "RecordingSourceEnum": {
+    "enum": [
+      "recorded",
+      "imported",
+      "official_audio"
+    ],
+    "type": "string",
+    "description": "* `recorded` - Recorded\n* `imported` - Imported\n* `official_audio` - Official audio"
+  },
+  "PatchedRecordingUpdateRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "title": {
+        "type": "string",
+        "maxLength": 255
+      },
+      "recorded_at": {
+        "type": "string",
+        "format": "date-time",
+        "nullable": true
+      },
+      "timeline_offset_ms": {
+        "type": "integer",
+        "maximum": 9223372036854775807,
+        "minimum": 0,
+        "format": "int64",
+        "nullable": true
+      }
+    }
+  },
+  "JobInputRequest": {
+    "type": "object",
+    "properties": {
+      "client_creation_id": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "reporter_assignment": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "model_name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "language_mode": {
+        "$ref": "#/components/schemas/LanguageModeEnum"
+      },
+      "diarization": {
+        "type": "boolean",
+        "default": false
+      }
+    },
+    "required": [
+      "client_creation_id"
+    ]
+  },
+  "TransitionInputRequest": {
+    "type": "object",
+    "description": "DRF normally ignores unknown/read-only input; account writes must reject it.",
+    "properties": {
+      "at": {
+        "type": "string",
+        "format": "date-time"
+      }
+    }
+  }
+}
