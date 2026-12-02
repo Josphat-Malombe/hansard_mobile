@@ -6,8 +6,7 @@ FLUTTER_DIR="/tmp/flutter"
 
 echo "Installing Flutter ${FLUTTER_VERSION}..."
 
-git clone \
-  --depth 1 \
+git clone --depth 1 \
   --branch "${FLUTTER_VERSION}" \
   https://github.com/flutter/flutter.git \
   "$FLUTTER_DIR"
@@ -17,10 +16,17 @@ export PATH="$FLUTTER_DIR/bin:$PATH"
 flutter --version
 flutter config --enable-web
 
-echo "Installing project dependencies..."
+echo "Installing dependencies..."
 flutter pub get
 
-echo "Building Flutter web..."
-flutter build web --release
+if [ -z "${API_BASE_URL:-}" ]; then
+  echo "ERROR: API_BASE_URL is not configured."
+  exit 1
+fi
 
-echo "Flutter web build completed."
+echo "Building production web application..."
+
+flutter build web --release \
+  --dart-define=API_BASE_URL="$API_BASE_URL"
+
+echo "Build completed successfully."
